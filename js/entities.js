@@ -32,6 +32,7 @@ class Player {
     this.empAnim = 0;
     this.walkPhase = 0;
     this.invulnTimer = 0;
+    this.muzzleFlash = 0;
   }
 
   update(dt, keys, mouse, obstacles, doors) {
