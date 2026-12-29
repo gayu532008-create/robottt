@@ -693,6 +693,7 @@
   document.getElementById('btn-start').addEventListener('click', () => {
     kills = 0;
     window.sound.init();
+    window.sound.startMusic();
     loadLevel(0);
   });
   document.getElementById('btn-resume').addEventListener('click', () => {

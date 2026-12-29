@@ -3,6 +3,8 @@ class SoundEngine {
   constructor() {
     this.ctx = null;
     this.muted = false;
+    this.musicInterval = null;
+    this.musicStep = 0;
   }
 
   init() {
@@ -97,6 +99,17 @@ class SoundEngine {
 
   victory() {
     this.playTone(440, 880, 0.35, 'triangle', 0.15);
+  }
+
+  startMusic() {
+    if (this.musicInterval) return;
+    const bassNotes = [110, 110, 130.8, 98, 110, 110, 146.8, 130.8];
+    this.musicInterval = setInterval(() => {
+      if (this.muted) return;
+      const freq = bassNotes[this.musicStep % bassNotes.length];
+      this.playTone(freq, freq * 0.98, 0.22, 'triangle', 0.035);
+      this.musicStep++;
+    }, 320);
   }
 }
 
