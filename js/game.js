@@ -33,6 +33,7 @@
 
   let alertActive = false;
   let alertTimer = 0;
+  let waveBannerTimer = 0;
   let hackedNodesCount = 0;
   let kills = 0;
   let lastTime = 0;
@@ -93,6 +94,7 @@
     for (const w of waves) {
       if (w.trigger === 'alert' && !w.triggered) {
         w.triggered = true;
+        waveBannerTimer = 3.0;
         w.enemies.forEach(e => enemies.push(new Enemy(e.x, e.y, e.type)));
       }
     }
@@ -276,6 +278,7 @@
       alertTimer -= dt;
       if (alertTimer <= 0) alertActive = false;
     }
+    if (waveBannerTimer > 0) waveBannerTimer -= dt;
 
     // Enemies & Turrets
     enemies.forEach(e => e.update(dt, player, alertActive, obstacles, doors, lasers));
@@ -487,6 +490,13 @@
       ctx.lineWidth = 14;
       ctx.strokeRect(7, 7, 1186, 706);
       ctx.restore();
+    }
+
+    if (waveBannerTimer > 0) {
+      ctx.fillStyle = 'rgba(255, 77, 109, 0.9)';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('WARNING: ENEMY REINFORCEMENT WAVE INBOUND', 600, 108);
     }
 
     // Top-left: Health & Energy
