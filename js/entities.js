@@ -417,6 +417,15 @@ class Turret {
     ctx.stroke();
 
     ctx.rotate(this.angle);
+    // Targeting laser sightline
+    if (this.stunTimer <= 0) {
+      ctx.strokeStyle = 'rgba(255, 190, 11, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(20, 0);
+      ctx.lineTo(140, 0);
+      ctx.stroke();
+    }
     ctx.fillStyle = '#ffbe0b';
     ctx.fillRect(0, -4, 20, 8);
     ctx.restore();
