@@ -293,14 +293,17 @@ class Enemy {
       this.fireCooldown -= dt;
       if (this.fireCooldown <= 0 && d < 380) {
         this.fireCooldown = this.fireRate;
-        lasers.push(new Laser(
-          this.x + Math.cos(this.angle) * (this.radius + 4),
-          this.y + Math.sin(this.angle) * (this.radius + 4),
-          this.angle,
-          360,
-          this.damage,
-          false
-        ));
+        const spread = this.type === 'heavy' ? [-0.14, 0.14] : [0];
+        for (const offset of spread) {
+          lasers.push(new Laser(
+            this.x + Math.cos(this.angle + offset) * (this.radius + 4),
+            this.y + Math.sin(this.angle + offset) * (this.radius + 4),
+            this.angle + offset,
+            this.type === 'drone' ? 430 : 360,
+            this.damage,
+            false
+          ));
+        }
         window.sound.enemyLaser();
       }
     } else {
