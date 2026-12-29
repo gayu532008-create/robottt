@@ -207,6 +207,7 @@
     player.energy -= 15;
     player.dashTimer = 0.22;
     player.dashCooldown = 0.6;
+    spawnParticles(player.x, player.y, '#00e5ff', 8);
     window.sound.dash();
   }
 
