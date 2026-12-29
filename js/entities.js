@@ -491,6 +491,12 @@ class SecurityCamera {
     ctx.beginPath();
     ctx.arc(0, 0, 8, 0, Math.PI * 2);
     ctx.fill();
+    if (this.disabledTimer <= 0) {
+      ctx.fillStyle = alertActive ? '#ff4d6d' : '#ffffff';
+      ctx.beginPath();
+      ctx.arc(Math.cos(this.angle) * 4, Math.sin(this.angle) * 4, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
   }
 }
