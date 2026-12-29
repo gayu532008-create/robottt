@@ -146,6 +146,9 @@
     } else {
       hackIndex = 0;
       window.sound.hit();
+      const seqEl = document.getElementById('hack-sequence');
+      seqEl.style.transform = 'translateX(6px)';
+      setTimeout(() => { seqEl.style.transform = ''; }, 90);
       renderHackUI();
     }
   }
