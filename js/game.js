@@ -385,6 +385,12 @@
       ctx.stroke();
     }
 
+    // Lab floor sector watermark & conduit lines
+    ctx.fillStyle = 'rgba(0, 229, 255, 0.05)';
+    ctx.font = 'bold 42px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`SECTOR 0${levelData.id}`, 600, 375);
+
     // Outer Lab Walls
     ctx.strokeStyle = alertActive ? '#ff4d6d' : '#1e3a5f';
     ctx.lineWidth = 8;
