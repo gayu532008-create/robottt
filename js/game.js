@@ -25,6 +25,8 @@
   let particles = [];
   let energyCells = [];
   let obstacles = [];
+  let movingBarriers = [];
+  let electricTraps = [];
   let doors = [];
   let terminals = [];
   let waves = [];
@@ -56,6 +58,8 @@
     player = new Player(template.playerStart.x, template.playerStart.y);
 
     obstacles = template.obstacles.map(o => ({ ...o }));
+    movingBarriers = (template.movingBarriers || []).map(b => ({ ...b }));
+    electricTraps = (template.electricTraps || []).map(t => ({ ...t }));
     doors = template.doors.map(d => ({ ...d }));
     terminals = template.terminals.map(t => ({ ...t, hacked: false }));
     cameras = template.cameras.map(c => new SecurityCamera(c.x, c.y, c.angle, c.sweep, c.speed, c.range));
@@ -216,7 +220,24 @@
   function update(dt) {
     if (state !== 'playing') return;
 
-    player.update(dt, keys, mouse, obstacles, doors);
+    player.update(dt, keys, mouse, obstacles.concat(movingBarriers), doors);
+
+    // Update moving barriers & electric traps
+    for (const b of movingBarriers) {
+      b.y += b.speed * b.dir * dt;
+      if (b.y <= b.minY) { b.y = b.minY; b.dir = 1; }
+      if (b.y >= b.maxY) { b.y = b.maxY; b.dir = -1; }
+    }
+    for (const trap of electricTraps) {
+      trap.timer += dt;
+      trap.active = Math.floor(trap.timer / 2.2) % 2 === 0;
+      if (trap.active && circleRectCollide(player.x, player.y, player.radius, trap)) {
+        if (player.takeDamage(12)) {
+          window.sound.hit();
+          spawnParticles(player.x, player.y, '#ffbe0b', 6);
+        }
+      }
+    }
 
     // Fire player laser
     if (mouse.down && player.fireCooldown <= 0) {
@@ -404,6 +425,24 @@
       ctx.strokeStyle = '#335c85';
       ctx.lineWidth = 2;
       ctx.strokeRect(o.x, o.y, o.w, o.h);
+    }
+
+    // Moving barriers
+    for (const b of movingBarriers) {
+      ctx.fillStyle = '#2d1b3d';
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.strokeStyle = '#f72585';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(b.x, b.y, b.w, b.h);
+    }
+
+    // Electric traps
+    for (const trap of electricTraps) {
+      ctx.fillStyle = trap.active ? 'rgba(255, 190, 11, 0.28)' : 'rgba(100, 116, 139, 0.15)';
+      ctx.fillRect(trap.x, trap.y, trap.w, trap.h);
+      ctx.strokeStyle = trap.active ? '#ffbe0b' : '#475569';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(trap.x, trap.y, trap.w, trap.h);
     }
 
     // Doors

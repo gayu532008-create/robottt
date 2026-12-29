@@ -21,6 +21,12 @@ window.LEVELS = [
       { x: 800, y: 410, w: 40, h: 210, type: 'wall' },
       { x: 960, y: 290, w: 50, h: 140, type: 'crate' }
     ],
+    movingBarriers: [
+      { x: 350, y: 280, w: 24, h: 110, minY: 160, maxY: 450, speed: 95, dir: 1 }
+    ],
+    electricTraps: [
+      { x: 690, y: 160, w: 70, h: 70, active: true, timer: 0 }
+    ],
     doors: [
       { x: 1140, y: 300, w: 36, h: 120, locked: true, id: 'exit-1' }
     ],
