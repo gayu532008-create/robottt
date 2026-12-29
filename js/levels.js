@@ -30,6 +30,9 @@ window.LEVELS = [
     doors: [
       { x: 1140, y: 300, w: 36, h: 120, locked: true, id: 'exit-1' }
     ],
+    accessCards: [
+      { x: 420, y: 360, label: 'KEYCARD-A', collected: false }
+    ],
     terminals: [
       { x: 640, y: 360, label: 'DOOR OVERRIDE NODE', unlocks: 'exit-1', hacked: false }
     ],

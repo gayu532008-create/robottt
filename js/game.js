@@ -27,6 +27,7 @@
   let obstacles = [];
   let movingBarriers = [];
   let electricTraps = [];
+  let accessCards = [];
   let doors = [];
   let terminals = [];
   let waves = [];
@@ -61,6 +62,7 @@
     obstacles = template.obstacles.map(o => ({ ...o }));
     movingBarriers = (template.movingBarriers || []).map(b => ({ ...b }));
     electricTraps = (template.electricTraps || []).map(t => ({ ...t }));
+    accessCards = (template.accessCards || []).map(c => ({ ...c, collected: false }));
     doors = template.doors.map(d => ({ ...d }));
     terminals = template.terminals.map(t => ({ ...t, hacked: false }));
     cameras = template.cameras.map(c => new SecurityCamera(c.x, c.y, c.angle, c.sweep, c.speed, c.range));
@@ -257,6 +259,15 @@
       window.sound.laser();
     }
 
+    // Access cards
+    for (const card of accessCards) {
+      if (!card.collected && dist(player.x, player.y, card.x, card.y) < player.radius + 14) {
+        card.collected = true;
+        window.sound.pickup();
+        spawnParticles(card.x, card.y, '#ffd60a', 10);
+      }
+    }
+
     // Energy cells
     for (const c of energyCells) {
       if (!c.collected && dist(player.x, player.y, c.x, c.y) < player.radius + c.radius + 4) {
@@ -447,6 +458,18 @@
       ctx.strokeStyle = trap.active ? '#ffbe0b' : '#475569';
       ctx.lineWidth = 2;
       ctx.strokeRect(trap.x, trap.y, trap.w, trap.h);
+    }
+
+    // Access cards
+    for (const card of accessCards) {
+      if (card.collected) continue;
+      ctx.save();
+      ctx.fillStyle = '#ffd60a';
+      ctx.fillRect(card.x - 10, card.y - 7, 20, 14);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(card.x - 10, card.y - 7, 20, 14);
+      ctx.restore();
     }
 
     // Doors
