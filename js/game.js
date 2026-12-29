@@ -453,7 +453,8 @@
     ctx.fillText(`HULL: ${Math.ceil(player.hp)} / ${player.maxHp}   |   KILLS: ${kills}`, 44, 52);
     ctx.fillStyle = '#1b2838';
     ctx.fillRect(44, 58, 236, 10);
-    ctx.fillStyle = player.hp > 30 ? '#00e5ff' : '#ff4d6d';
+    const lowHpPulse = player.hp <= 30 && Math.floor(Date.now() / 200) % 2 === 0;
+    ctx.fillStyle = player.hp > 30 ? '#00e5ff' : (lowHpPulse ? '#ff8fa3' : '#ff4d6d');
     ctx.fillRect(44, 58, 236 * (player.hp / player.maxHp), 10);
 
     ctx.fillStyle = '#e2f1ff';
