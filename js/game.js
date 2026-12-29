@@ -221,6 +221,7 @@
     // Fire player laser
     if (mouse.down && player.fireCooldown <= 0) {
       player.fireCooldown = 0.16;
+      player.muzzleFlash = 0.06;
       lasers.push(new Laser(
         player.x + Math.cos(player.angle) * 20,
         player.y + Math.sin(player.angle) * 20,
