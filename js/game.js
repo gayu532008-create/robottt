@@ -450,7 +450,7 @@
     ctx.fillStyle = '#e2f1ff';
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(`HULL: ${Math.ceil(player.hp)} / ${player.maxHp}`, 44, 52);
+    ctx.fillText(`HULL: ${Math.ceil(player.hp)} / ${player.maxHp}   |   KILLS: ${kills}`, 44, 52);
     ctx.fillStyle = '#1b2838';
     ctx.fillRect(44, 58, 236, 10);
     ctx.fillStyle = player.hp > 30 ? '#00e5ff' : '#ff4d6d';
