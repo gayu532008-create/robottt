@@ -479,6 +479,15 @@
   }
 
   function drawHUD(dt) {
+    // Flashing security alert border
+    if (alertActive && Math.floor(Date.now() / 250) % 2 === 0) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 77, 109, 0.45)';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(7, 7, 1186, 706);
+      ctx.restore();
+    }
+
     // Top-left: Health & Energy
     ctx.fillStyle = 'rgba(8, 14, 24, 0.8)';
     ctx.fillRect(32, 32, 260, 74);
