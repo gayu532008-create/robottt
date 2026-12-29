@@ -152,6 +152,15 @@ class Player {
     ctx.lineWidth = 2;
     ctx.stroke();
 
+    // Shoulder armor plates & status LED
+    ctx.fillStyle = '#023e8a';
+    ctx.fillRect(-10, -14, 12, 5);
+    ctx.fillRect(-10, 9, 12, 5);
+    ctx.fillStyle = '#38ef7d';
+    ctx.beginPath();
+    ctx.arc(-8, 0, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
     // Visor
     ctx.fillStyle = '#03045e';
     ctx.fillRect(2, -7, 10, 14);
