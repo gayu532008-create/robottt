@@ -341,6 +341,13 @@ class Enemy {
   draw(ctx) {
     ctx.save();
     ctx.translate(this.x, this.y);
+    if (this.hp < this.maxHp * 0.5) {
+      ctx.beginPath();
+      ctx.arc(0, 0, this.radius + 10, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 190, 11, 0.55)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
     ctx.rotate(this.angle);
 
     ctx.fillStyle = this.stunTimer > 0 ? '#6c757d' : this.color;
@@ -561,6 +568,13 @@ class BossRobot {
   draw(ctx) {
     ctx.save();
     ctx.translate(this.x, this.y);
+    if (this.hp < this.maxHp * 0.5) {
+      ctx.beginPath();
+      ctx.arc(0, 0, this.radius + 10, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 190, 11, 0.55)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
     ctx.rotate(this.angle);
 
     // Outer armor
