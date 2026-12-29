@@ -161,6 +161,10 @@
     state = 'playing';
 
     if (activeTerminal.unlocks === 'victory') {
+      alertActive = false;
+      turrets = [];
+      cameras = [];
+      enemies = [];
       state = 'victory';
       window.sound.victory();
       document.getElementById('victory-stats').textContent =
