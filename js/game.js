@@ -554,7 +554,12 @@
 
     ctx.fillStyle = alertActive ? '#ff4d6d' : '#00e5ff';
     ctx.font = 'bold 12px sans-serif';
-    ctx.fillText(alertActive ? '!! SECURITY ALERT ACTIVE !!' : levelData.name, 862, 52);
+    const totalNodes = terminals.length;
+    ctx.fillText(
+      alertActive ? '!! SECURITY ALERT ACTIVE !!' : `${levelData.name} (${hackedNodesCount}/${totalNodes})`,
+      862,
+      52
+    );
 
     ctx.fillStyle = '#b8d0e8';
     ctx.font = '11px sans-serif';
