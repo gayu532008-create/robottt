@@ -431,6 +431,16 @@
     ctx.textAlign = 'center';
     ctx.fillText(`SECTOR 0${levelData.id}`, 600, 375);
 
+    if (levelData.isControlRoom) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 0, 110, 0.22)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(1090, 360, 56, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
     // Outer Lab Walls
     ctx.strokeStyle = alertActive ? '#ff4d6d' : '#1e3a5f';
     ctx.lineWidth = 8;
