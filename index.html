@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROGUE UNIT // Defence Shutdown</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="gameCanvas" width="1200" height="720"></canvas>
+
+    <!-- Title Screen -->
+    <div id="title-screen" class="overlay active">
+      <div class="panel">
+        <div class="badge">PROTOCOL: OVERRIDE</div>
+        <h1>ROGUE UNIT</h1>
+        <p class="subtitle">Infiltrate the Aegis Robotics Lab. Bypass security. Shut down the Central Defence Core.</p>
+        <div class="controls-grid">
+          <div><span>WASD / Arrows</span> Move</div>
+          <div><span>Mouse</span> Aim &amp; Fire Laser</div>
+          <div><span>E</span> Hack Terminal / Interact</div>
+          <div><span>Q</span> EMP Pulse (25 Energy)</div>
+          <div><span>Shift</span> Dash Boost (15 Energy)</div>
+          <div><span>R</span> Overcharge Shield (30 Energy)</div>
+          <div><span>P / Esc</span> Pause</div>
+          <div><span>M</span> Mute Audio</div>
+        </div>
+        <button id="btn-start" class="btn-primary">INITIATE BREACH</button>
+      </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pause-screen" class="overlay">
+      <div class="panel">
+        <h2>SYSTEM PAUSED</h2>
+        <button id="btn-resume" class="btn-primary">RESUME</button>
+        <button id="btn-restart-pause" class="btn-secondary">RESTART LEVEL</button>
+        <button id="btn-menu-pause" class="btn-secondary">MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- Level Complete Screen -->
+    <div id="level-screen" class="overlay">
+      <div class="panel">
+        <div class="badge">SECTOR CLEARED</div>
+        <h2 id="level-complete-title">SECTOR 1 COMPLETE</h2>
+        <p id="level-complete-stats"></p>
+        <button id="btn-next-level" class="btn-primary">PROCEED TO NEXT SECTOR</button>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="overlay">
+      <div class="panel danger">
+        <div class="badge danger">UNIT OFFLINE</div>
+        <h2>SYSTEM FAILURE</h2>
+        <p id="gameover-reason">Your rogue unit was neutralized by facility defences.</p>
+        <button id="btn-retry" class="btn-primary">REBOOT SECTOR</button>
+        <button id="btn-menu-gameover" class="btn-secondary">MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victory-screen" class="overlay">
+      <div class="panel victory">
+        <div class="badge victory">DEFENCE SHUTDOWN COMPLETE</div>
+        <h2>FACILITY LIBERATED</h2>
+        <p id="victory-stats">Central AI Core neutralized. All automated defence systems are offline.</p>
+        <button id="btn-play-again" class="btn-primary">NEW OPERATION</button>
+      </div>
+    </div>
+
+    <!-- Hacking Minigame Modal -->
+    <div id="hack-modal" class="overlay">
+      <div class="panel hack-panel">
+        <div class="badge">TERMINAL BREACH</div>
+        <h3 id="hack-target-name">SECURITY NODE</h3>
+        <p class="hack-hint">Press the matching sequence keys or click the nodes in order:</p>
+        <div id="hack-sequence" class="hack-sequence"></div>
+        <div class="hack-progress-bar"><div id="hack-progress-fill"></div></div>
+        <button id="btn-hack-cancel" class="btn-secondary">ABORT (ESC)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
