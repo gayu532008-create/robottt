@@ -75,6 +75,7 @@ class Player {
     if (this.shieldTimer > 0) this.shieldTimer -= dt;
     if (this.empAnim > 0) this.empAnim -= dt;
     if (this.invulnTimer > 0) this.invulnTimer -= dt;
+    if (this.muzzleFlash > 0) this.muzzleFlash -= dt;
 
     // Passive energy trickle
     this.energy = Math.min(this.maxEnergy, this.energy + dt * 2.5);
@@ -171,6 +172,14 @@ class Player {
     // Laser Cannon Barrel
     ctx.fillStyle = '#caf0f8';
     ctx.fillRect(10, -3, 14, 6);
+
+    // Muzzle flash animation
+    if (this.muzzleFlash > 0) {
+      ctx.fillStyle = '#00f5d4';
+      ctx.beginPath();
+      ctx.arc(26, 0, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     ctx.restore();
   }
